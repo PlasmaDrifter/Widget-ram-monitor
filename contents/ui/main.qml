@@ -242,28 +242,17 @@ PlasmoidItem {
             }
         }
 
-        // Horizontal layout (horizontal bars, stacked):
-        ColumnLayout {
+        GridLayout {
             anchors.centerIn: parent
-            width: parent.width - compact.margin * 2
-            spacing: compact.barGap
-            visible: !compact.isVerticalLayout
+            columns: compact.isVerticalLayout ? 3 : 1
+            rowSpacing: compact.barGap
+            columnSpacing: compact.barGap
+            width: compact.isVerticalLayout ? implicitWidth : Math.max(0, parent.width - compact.margin * 2)
+            height: compact.isVerticalLayout ? Math.max(0, parent.height - compact.margin * 2) : implicitHeight
 
-            CompactBar { usedKb: root.memUsedKb; totalKb: root.memTotalKb; barColor: root.usedColor; verticalFill: false; animEnabled: !compact.isVerticalLayout }
-            CompactBar { usedKb: root.swapUsedKb; totalKb: root.swapTotalKb; barColor: root.swapColor; verticalFill: false; showBar: root.swapTotalKb > 0; animEnabled: !compact.isVerticalLayout }
-            CompactBar { usedKb: root.gpuUsedKb; totalKb: root.gpuTotalKb; barColor: root.gpuColor; verticalFill: false; showBar: root.gpuTotalKb > 0; animEnabled: !compact.isVerticalLayout }
-        }
-
-        // Vertical layout (vertical bars, side-by-side):
-        RowLayout {
-            anchors.centerIn: parent
-            height: parent.height - compact.margin * 2
-            spacing: compact.barGap
-            visible: compact.isVerticalLayout
-
-            CompactBar { usedKb: root.memUsedKb; totalKb: root.memTotalKb; barColor: root.usedColor; verticalFill: true; animEnabled: compact.isVerticalLayout }
-            CompactBar { usedKb: root.swapUsedKb; totalKb: root.swapTotalKb; barColor: root.swapColor; verticalFill: true; showBar: root.swapTotalKb > 0; animEnabled: compact.isVerticalLayout }
-            CompactBar { usedKb: root.gpuUsedKb; totalKb: root.gpuTotalKb; barColor: root.gpuColor; verticalFill: true; showBar: root.gpuTotalKb > 0; animEnabled: compact.isVerticalLayout }
+            CompactBar { usedKb: root.memUsedKb; totalKb: root.memTotalKb; barColor: root.usedColor; verticalFill: compact.isVerticalLayout; animEnabled: compact.visible }
+            CompactBar { usedKb: root.swapUsedKb; totalKb: root.swapTotalKb; barColor: root.swapColor; verticalFill: compact.isVerticalLayout; showBar: root.swapTotalKb > 0; animEnabled: compact.visible }
+            CompactBar { usedKb: root.gpuUsedKb; totalKb: root.gpuTotalKb; barColor: root.gpuColor; verticalFill: compact.isVerticalLayout; showBar: root.gpuTotalKb > 0; animEnabled: compact.visible }
         }
     }
 
